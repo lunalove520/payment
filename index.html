@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寵物溝通創業弟子班 · 付款流程 SOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1614;
+    --ink-soft: #3a322e;
+    --ink-faint: #6b5d54;
+    --paper: #f4ede0;
+    --paper-warm: #ebe1ce;
+    --paper-deep: #e0d3b8;
+    --vermillion: #b8361f;
+    --vermillion-deep: #8a2616;
+    --gold: #a07a2c;
+    --seal: #c1392b;
+    --line: rgba(26, 22, 20, 0.15);
+    --line-strong: rgba(26, 22, 20, 0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif TC', serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.75;
+    font-weight: 400;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(184, 54, 31, 0.04), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(160, 122, 44, 0.05), transparent 50%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ===== HERO ===== */
+  .hero { padding: 100px 0 80px; position: relative; }
+
+  .hero-mark {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .hero-mark-line { flex: 1; height: 1px; background: var(--line-strong); }
+
+  .hero-mark-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--vermillion);
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-title {
+    font-size: 68px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  .hero-title .red {
+    color: var(--vermillion);
+    font-style: italic;
+    font-weight: 500;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 560px;
+    line-height: 1.85;
+    margin-bottom: 56px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+
+  .hero-meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .hero-meta-value { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .hero-meta-value.strike { text-decoration: line-through; color: var(--ink-faint); font-weight: 400; }
+  .hero-meta-value.red { color: var(--vermillion); }
+
+  .hero-footnote {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-footnote .star { color: var(--vermillion); font-weight: 700; }
+
+  .seal {
+    position: absolute;
+    top: 100px;
+    right: 32px;
+    width: 110px;
+    height: 110px;
+    border: 3px solid var(--seal);
+    background: rgba(193, 57, 43, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-8deg);
+    color: var(--seal);
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--seal);
+  }
+
+  .seal::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--seal);
+    opacity: 0.4;
+  }
+
+  /* ===== URGENCY BANNER ===== */
+  .urgency {
+    background: var(--vermillion);
+    color: var(--paper);
+    padding: 18px 32px;
+    margin: 48px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .urgency::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(244, 237, 224, 0.04) 10px, rgba(244, 237, 224, 0.04) 20px);
+    pointer-events: none;
+  }
+
+  .urgency-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 32px;
+    line-height: 1;
+    position: relative;
+  }
+
+  .urgency-text {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  .urgency-text strong { font-weight: 700; letter-spacing: 0.02em; }
+
+  /* ===== SECTION ===== */
+  section {
+    padding: 64px 0;
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .step-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 88px;
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--vermillion);
+    font-style: italic;
+  }
+
+  .step-title-block { flex: 1; padding-bottom: 8px; }
+
+  .step-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+
+  .step-title {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  /* ===== FEEDBACK COUPON HIGHLIGHT ===== */
+  .coupon-highlight {
+    margin: 24px 0 32px;
+    padding: 32px 40px;
+    background: linear-gradient(135deg, rgba(184, 54, 31, 0.08), rgba(160, 122, 44, 0.06));
+    border: 2px dashed var(--vermillion);
+    position: relative;
+  }
+
+  .coupon-highlight::before {
+    content: '◈';
+    position: absolute;
+    top: -12px;
+    left: 32px;
+    background: var(--paper);
+    color: var(--vermillion);
+    padding: 0 12px;
+    font-size: 18px;
+  }
+
+  .coupon-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 56px;
+    font-weight: 600;
+    color: var(--vermillion);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .coupon-amount .small { font-size: 22px; color: var(--ink-faint); }
+
+  .coupon-headline {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .coupon-rule {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+  }
+
+  .coupon-rule strong { color: var(--vermillion); }
+
+  /* ===== PRICE ANCHOR ===== */
+  .price-anchor {
+    text-align: center;
+    margin: 24px 0 40px;
+    padding: 24px;
+    background: rgba(26, 22, 20, 0.04);
+    border: 1px dashed var(--line-strong);
+  }
+
+  .price-anchor-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+
+  .price-anchor-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .price-anchor-amount .usd { color: var(--vermillion); font-style: italic; }
+
+  .price-anchor-note {
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* ===== PRICE TIERS ===== */
+  .tier {
+    margin: 32px 0;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+  }
+
+  .tier-live {
+    border-color: var(--vermillion);
+    border-width: 2px;
+    box-shadow: 0 4px 24px rgba(184, 54, 31, 0.1);
+  }
+
+  .tier-header {
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(26, 22, 20, 0.05);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tier-live .tier-header { background: var(--vermillion); color: var(--paper); }
+
+  .tier-name { font-size: 18px; font-weight: 700; letter-spacing: 0.01em; }
+
+  .tier-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 2px;
+  }
+
+  .tier-live .tier-tag { background: var(--paper); color: var(--vermillion); }
+
+  .tier-body { padding: 8px 0; }
+
+  .tier-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 24px;
+    align-items: center;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tier-row:last-child { border-bottom: none; }
+
+  .tier-method { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+  .tier-method-sub {
+    display: block;
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-top: 2px;
+  }
+
+  .tier-calc {
+    font-size: 13px;
+    color: var(--ink-faint);
+    text-align: right;
+  }
+
+  .tier-calc .strike { text-decoration: line-through; }
+
+  .tier-final {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--vermillion);
+    font-style: italic;
+    min-width: 130px;
+    text-align: right;
+  }
+
+  .tier-final .nt {
+    font-size: 13px;
+    font-style: normal;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-faint);
+    margin-right: 4px;
+  }
+
+  /* ===== PAY CHANNEL CARDS ===== */
+  .channel-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 24px 0;
+  }
+
+  .channel-card {
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .channel-card.featured {
+    border-color: var(--vermillion);
+    border-width: 2px;
+    box-shadow: 0 4px 24px rgba(184, 54, 31, 0.08);
+  }
+
+  .channel-header {
+    padding: 24px 32px 20px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(26, 22, 20, 0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .channel-card.featured .channel-header {
+    background: var(--vermillion);
+    color: var(--paper);
+  }
+
+  .channel-name-block {
+    flex: 1;
+  }
+
+  .channel-roman {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+
+  .channel-name {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .channel-suit {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 32px;
+    line-height: 1;
+    opacity: 0.4;
+  }
+
+  .channel-card.featured .channel-suit { opacity: 0.6; }
+
+  .channel-body {
+    padding: 28px 32px;
+  }
+
+  .channel-instruction {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    margin-bottom: 20px;
+  }
+
+  /* Bank info box */
+  .bank-info {
+    margin: 16px 0 20px;
+    padding: 20px 24px;
+    background: rgba(26, 22, 20, 0.06);
+    border-left: 3px solid var(--vermillion);
+  }
+
+  .bank-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 6px 0;
+  }
+
+  .bank-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .bank-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  .bank-value.account {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--vermillion);
+    letter-spacing: 0.05em;
+  }
+
+  /* Action buttons */
+  .channel-action {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+  }
+
+  .btn:hover {
+    background: var(--vermillion);
+    border-color: var(--vermillion);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: var(--vermillion);
+    border-color: var(--vermillion);
+  }
+
+  .btn-primary:hover {
+    background: var(--vermillion-deep);
+    border-color: var(--vermillion-deep);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .btn-outline:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-arrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+  }
+
+  /* Sub-options for installment deposit */
+  .sub-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .sub-option {
+    padding: 18px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.6);
+    text-align: center;
+  }
+
+  .sub-option-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+
+  .sub-option-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  /* Reminder note */
+  .channel-note {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: rgba(184, 54, 31, 0.06);
+    border-left: 3px solid var(--vermillion);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .channel-note strong { color: var(--vermillion); }
+
+  /* ===== COPY BUTTON ===== */
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    margin-left: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--paper);
+    color: var(--vermillion);
+    border: 1.5px solid var(--vermillion);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    vertical-align: middle;
+  }
+
+  .copy-btn:hover {
+    background: var(--vermillion);
+    color: var(--paper);
+    transform: translateY(-1px);
+  }
+
+  .copy-btn.copied {
+    background: #4a6b3d;
+    color: var(--paper);
+    border-color: #4a6b3d;
+  }
+
+  .copy-btn-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .copy-btn-large {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    margin: 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--vermillion);
+    color: var(--paper);
+    border: 2px solid var(--vermillion);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .copy-btn-large:hover {
+    background: var(--vermillion-deep);
+    border-color: var(--vermillion-deep);
+    transform: translateY(-1px);
+  }
+
+  .copy-btn-large.copied {
+    background: #4a6b3d;
+    border-color: #4a6b3d;
+  }
+
+  .copy-btn-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--line);
+  }
+
+  /* ===== STUDENT INFO FORM ===== */
+  .info-form {
+    margin: 24px 0;
+    padding: 36px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.3));
+    border: 1px solid var(--line-strong);
+  }
+
+  .info-form-intro {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    line-height: 1.85;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .info-form-intro strong {
+    color: var(--vermillion);
+  }
+
+  .info-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .info-field {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+
+  .info-field:nth-child(2n) { border-right: none; }
+
+  .info-field.full {
+    grid-column: 1 / -1;
+    border-right: none;
+  }
+
+  .info-field-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--vermillion);
+    margin-bottom: 6px;
+  }
+
+  .info-field-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .info-field-hint {
+    font-size: 12px;
+    color: var(--ink-faint);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ===== TABLES ===== */
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .table th {
+    text-align: left;
+    padding: 18px 20px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+
+  .table td {
+    padding: 20px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .table tr:last-child td { border-bottom: none; }
+  .table tr:hover td { background: rgba(184, 54, 31, 0.04); }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+  }
+
+  .badge-red { background: var(--vermillion); }
+  .badge-gold { background: var(--gold); }
+  .badge-green { background: #4a6b3d; }
+
+  /* ===== FLOW STEPS ===== */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 24px 0;
+  }
+
+  .flow-item {
+    display: flex;
+    gap: 24px;
+    padding: 20px 0;
+    position: relative;
+  }
+
+  .flow-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 50px;
+    bottom: -10px;
+    width: 1px;
+    background: var(--line-strong);
+  }
+
+  .flow-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--vermillion);
+    flex-shrink: 0;
+    margin-top: 4px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .flow-dot.filled { background: var(--vermillion); }
+
+  .flow-content { flex: 1; }
+
+  .flow-title {
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+
+  .flow-desc {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* ===== INSTALLMENT FLOW ===== */
+  .install-flow {
+    margin: 32px 0;
+    padding: 36px;
+    background: linear-gradient(135deg, rgba(160, 122, 44, 0.06), rgba(184, 54, 31, 0.04));
+    border: 1px solid var(--line-strong);
+  }
+
+  .install-step {
+    display: flex;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .install-step:last-of-type { border-bottom: none; padding-bottom: 8px; }
+
+  .install-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 42px;
+    line-height: 0.9;
+    color: var(--vermillion);
+    width: 60px;
+    flex-shrink: 0;
+  }
+
+  .install-content { flex: 1; padding-top: 4px; }
+
+  .install-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .install-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  .install-branch {
+    margin-top: 12px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.5);
+    border-left: 3px solid var(--gold);
+    font-size: 14px;
+  }
+
+  .install-branch.fail {
+    border-left-color: var(--ink);
+    background: rgba(26, 22, 20, 0.04);
+  }
+
+  .install-branch strong { color: var(--vermillion); }
+
+  /* ===== INSTALLMENT TABLE ===== */
+  .install-calc-wrap {
+    margin: 36px 0;
+    padding: 36px 32px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--line-strong);
+  }
+
+  .install-calc-title { text-align: center; margin-bottom: 8px; }
+
+  .install-calc-title .lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .install-calc-title .main {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+
+  .install-calc-principal {
+    text-align: center;
+    margin: 16px 0 28px;
+    padding: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+
+  .install-calc-principal strong { color: var(--vermillion); font-size: 16px; }
+
+  .install-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .install-table th {
+    background: var(--gold);
+    color: var(--paper);
+    padding: 14px;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+
+  .install-table td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px dashed var(--line);
+    color: var(--ink);
+  }
+
+  .install-table td:first-child { font-weight: 700; color: var(--vermillion); }
+
+  .install-table td:nth-child(2) {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .install-table td:last-child { color: var(--ink-faint); font-size: 13px; }
+  .install-table tr:hover td { background: rgba(160, 122, 44, 0.05); }
+  .install-table tr:last-child td { border-bottom: none; }
+
+  .install-calc-note {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: rgba(184, 54, 31, 0.06);
+    border-left: 3px solid var(--vermillion);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .install-calc-note strong { color: var(--vermillion); }
+
+  /* ===== NO PERSONAL LOAN NOTE ===== */
+  .no-loan {
+    margin: 36px 0 0;
+    padding: 24px 28px;
+    background: var(--ink);
+    color: var(--paper);
+    border-left: 4px solid var(--vermillion);
+  }
+
+  .no-loan-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--vermillion);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .no-loan-text {
+    font-size: 15px;
+    line-height: 1.75;
+    opacity: 0.92;
+  }
+
+  /* ===== QUESTION CARD ===== */
+  .question-card {
+    margin: 20px 0;
+    padding: 28px 32px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--vermillion);
+    position: relative;
+  }
+
+  .question-num {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-style: italic;
+    color: var(--vermillion);
+    opacity: 0.25;
+    line-height: 1;
+  }
+
+  .question-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
+  }
+
+  .question-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.6;
+    max-width: 90%;
+  }
+
+  /* ===== CALLOUT ===== */
+  .callout {
+    padding: 28px 32px;
+    margin: 28px 0;
+    background: rgba(26, 22, 20, 0.04);
+    border-left: 4px solid var(--vermillion);
+    position: relative;
+  }
+
+  .callout-vernacular {
+    background: linear-gradient(to right, rgba(184, 54, 31, 0.08), transparent);
+  }
+
+  .callout-vernacular::before {
+    content: '白話';
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--vermillion);
+    opacity: 0.6;
+  }
+
+  .callout-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .callout-quote p + p { margin-top: 12px; }
+
+  /* ===== PROMISE BLOCK ===== */
+  .promise {
+    padding: 56px 48px;
+    margin: 48px 0;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .promise::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(184, 54, 31, 0.25), transparent 70%);
+    pointer-events: none;
+  }
+
+  .promise-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--vermillion);
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .promise-title {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .promise-title em {
+    color: var(--vermillion);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+  }
+
+  .promise-list { list-style: none; margin: 32px 0; position: relative; }
+
+  .promise-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(244, 237, 224, 0.15);
+    font-size: 17px;
+  }
+
+  .promise-list li:last-child { border-bottom: none; }
+
+  .promise-list .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--vermillion);
+    width: 32px;
+  }
+
+  .promise-footer {
+    margin-top: 24px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: rgba(244, 237, 224, 0.7);
+    position: relative;
+  }
+
+  /* ===== STAGE BOX ===== */
+  .stage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 24px 0;
+  }
+
+  .stage-box {
+    padding: 28px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.4);
+    position: relative;
+  }
+
+  .stage-box.allowed {
+    border-color: var(--gold);
+    background: rgba(160, 122, 44, 0.05);
+  }
+
+  .stage-box.locked {
+    border-color: var(--vermillion);
+    background: rgba(184, 54, 31, 0.05);
+  }
+
+  .stage-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .stage-status.allowed { color: var(--gold); }
+  .stage-status.locked { color: var(--vermillion); }
+
+  .stage-name {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  .stage-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  .stage-icon {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    margin-top: 80px;
+    padding: 64px 0 80px;
+    border-top: 2px solid var(--ink);
+    text-align: center;
+  }
+
+  .footer-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--vermillion);
+    margin-bottom: 12px;
+  }
+
+  .footer-text {
+    font-size: 14px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-version {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-top: 24px;
+    letter-spacing: 0.15em;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.8s ease 0.1s both; }
+  .hero-title { animation: fadeUp 0.8s ease 0.2s both; }
+  .hero-subtitle { animation: fadeUp 0.8s ease 0.3s both; }
+  .hero-meta { animation: fadeUp 0.8s ease 0.4s both; }
+  .urgency { animation: fadeUp 0.8s ease 0.5s both; }
+  .seal { animation: fadeUp 1s ease 0.5s both; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 720px) {
+    .container { padding: 0 24px; }
+    .hero { padding: 60px 0 50px; }
+    .hero-title { font-size: 44px; }
+    .hero-subtitle { font-size: 16px; }
+    .hero-meta { gap: 28px; }
+    .seal { width: 80px; height: 80px; font-size: 16px; top: 60px; right: 24px; }
+    .step-header { gap: 16px; }
+    .step-number { font-size: 60px; }
+    .step-title { font-size: 26px; }
+    .stage-grid { grid-template-columns: 1fr; }
+    .promise { padding: 36px 24px; }
+    .promise-title { font-size: 28px; }
+    .table { font-size: 13px; }
+    .table th, .table td { padding: 14px 12px; }
+    section { padding: 48px 0; }
+    .tier-row { grid-template-columns: 1fr; gap: 8px; text-align: left; }
+    .tier-calc, .tier-final { text-align: left; }
+    .tier-final { min-width: auto; }
+    .urgency { padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .question-card { padding: 24px; }
+    .question-num { font-size: 36px; top: 16px; right: 20px; }
+    .question-text { max-width: 100%; font-size: 16px; }
+    .install-flow { padding: 24px; }
+    .install-step { gap: 16px; }
+    .install-num { font-size: 32px; width: 40px; }
+    .install-calc-wrap { padding: 24px 16px; }
+    .install-table { font-size: 12px; }
+    .install-table th, .install-table td { padding: 10px 6px; }
+    .install-table td:nth-child(2) { font-size: 15px; }
+    .coupon-highlight { padding: 24px 24px; }
+    .coupon-amount { font-size: 42px; }
+    .channel-header { padding: 20px 22px; }
+    .channel-body { padding: 22px; }
+    .channel-name { font-size: 19px; }
+    .bank-info { padding: 16px 18px; }
+    .bank-row { flex-direction: column; gap: 2px; padding: 8px 0; }
+    .bank-label { width: auto; }
+    .bank-value.account { font-size: 18px; }
+    .sub-options { grid-template-columns: 1fr; }
+    .info-form { padding: 24px 20px; }
+    .info-fields { grid-template-columns: 1fr; }
+    .info-field { border-right: none; }
+    .btn { padding: 12px 22px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="hero-mark">
+      <span class="hero-mark-text">LUNA · 異人研究院</span>
+      <div class="hero-mark-line"></div>
+      <span class="hero-mark-text">v.11 / 2026</span>
+    </div>
+
+    <div class="hero-eyebrow">寵物溝通創業弟子班</div>
+    <h1 class="hero-title">付款流程 <span class="red">與承諾</span></h1>
+    <p class="hero-subtitle">
+      這不只是一份付款說明，<br>
+      而是 Luna 與每一位弟子之間的雙向承諾。<br>
+      在你決定加入之前，請完整閱讀。
+    </p>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">原價</span>
+        <span class="hero-meta-value strike">美金 5,000　／　台幣 167,000</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">今日直播限定</span>
+        <span class="hero-meta-value red">台幣 105,000 起 *</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">招收狀態</span>
+        <span class="hero-meta-value">收徒制 · 限額</span>
+      </div>
+    </div>
+
+    <div class="hero-footnote">
+      <span class="star">*</span> 此價格已包含「填寫反饋」可獲得的 5,000 元優惠券抵扣，詳見下方第二步。
+    </div>
+
+    <div class="urgency">
+      <div class="urgency-icon">⌛</div>
+      <div class="urgency-text">
+        <strong>今日直播限定價</strong>　超過直播當天半夜 24:00 後，將恢復為定價（NT$ 125,000）。<br>
+        如需保留名額，請於時限內完成付款。
+      </div>
+    </div>
+
+    <div class="seal">弟子<br>授徒</div>
+  </header>
+
+  <!-- ===== STEP 1 ===== -->
+  <section>
+    <div class="step-header">
+      <div class="step-number">i</div>
+      <div class="step-title-block">
+        <div class="step-label">第一步</div>
+        <h2 class="step-title">加 Luna 官方帳號</h2>
+      </div>
+    </div>
+    <p style="font-size: 17px; color: var(--ink-soft); max-width: 640px;">
+      確認上課意願後，第一步請加 Luna 官方帳號。後續所有付款流程、資料交付、課程安排，都會在這個管道中進行。
+    </p>
+  </section>
+
+  <!-- ===== STEP 2 - 折價券 ===== -->
+  <section>
+    <div class="step-header">
+      <div class="step-number">ii</div>
+      <div class="step-title-block">
+        <div class="step-label">第二步 · 先看這個</div>
+        <h2 class="step-title">填寫反饋　換 5,000 元優惠</h2>
+      </div>
+    </div>
+
+    <p style="font-size: 16px; color: var(--ink-soft); max-width: 640px; margin-bottom: 8px;">
+      在你看下面的價格表之前，請先了解這個優惠機制——
+    </p>
+    <p style="font-size: 16px; color: var(--ink-soft); max-width: 640px; margin-bottom: 24px;">
+      所有「直播限定價」都已預設你會領取這 5,000 元優惠券。如果你完成下方兩題反饋，就直接享有優惠後價格；若沒有完成，須補回 5,000 元差額。
+    </p>
+
+    <div class="coupon-highlight">
+      <div class="coupon-amount">NT$ 5,000<span class="small"> 優惠券</span></div>
+      <div class="coupon-headline">完成兩題反饋　即可享有</div>
+      <div class="coupon-rule">
+        <strong>適用範圍：</strong>僅限今日直播限定價，不適用直播後定價。<br>
+        <strong>計算方式：</strong>後扣（先列原價，再扣 5,000）。<br>
+        <strong>取得條件：</strong>付款後回答以下兩題反饋。
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-num">i</div>
+      <div class="question-label">第一題</div>
+      <div class="question-text">
+        你為什麼想要跟著 Luna 學習寵物溝通這門課程？<br>
+        為什麼會選擇我這個老師？
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-num">ii</div>
+      <div class="question-label">第二題</div>
+      <div class="question-text">
+        你為什麼會想要做寵物溝通？<br>
+        具體的原因是什麼？
+      </div>
+    </div>
+
+    <div class="flow" style="margin-top: 32px;">
+      <div class="flow-item">
+        <div class="flow-dot filled"></div>
+        <div class="flow-content">
+          <div class="flow-title">流程</div>
+          <div class="flow-desc">可先付款、後補資料。</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot filled"></div>
+        <div class="flow-content">
+          <div class="flow-title">時限</div>
+          <div class="flow-desc">兩題答案須於<strong style="color:var(--vermillion)">隔日中午 12:00 前</strong>補齊。</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot"></div>
+        <div class="flow-content">
+          <div class="flow-title">逾期未補</div>
+          <div class="flow-desc">視同放棄優惠券，須補回 5,000 差額。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STEP 3 - 價格結構 ===== -->
+  <section>
+    <div class="step-header">
+      <div class="step-number">iii</div>
+      <div class="step-title-block">
+        <div class="step-label">第三步</div>
+        <h2 class="step-title">價格結構</h2>
+      </div>
+    </div>
+
+    <div class="price-anchor">
+      <div class="price-anchor-label">◆ 國際原價 ◆</div>
+      <div class="price-anchor-amount"><span class="usd">美金 5,000</span>　≈　台幣 167,000</div>
+      <div class="price-anchor-note">這是這堂課的原始定價　— 以下皆為特別優惠</div>
+    </div>
+
+    <div class="tier tier-live">
+      <div class="tier-header">
+        <div class="tier-name">★ 今日直播限定價</div>
+        <div class="tier-tag">直播當日 24:00 前</div>
+      </div>
+      <div class="tier-body">
+        <div class="tier-row">
+          <div class="tier-method">
+            現金 ／ SKOOL 刷卡
+            <span class="tier-method-sub">一次付清 · 兩種等同</span>
+          </div>
+          <div class="tier-calc"><span class="strike">110,000</span> － 5,000 優惠券</div>
+          <div class="tier-final"><span class="nt">NT$</span>105,000</div>
+        </div>
+        <div class="tier-row">
+          <div class="tier-method">
+            和潤分期
+            <span class="tier-method-sub">3 ～ 36 期 · 學員自付利息</span>
+          </div>
+          <div class="tier-calc"><span class="strike">115,000</span> － 5,000 優惠券</div>
+          <div class="tier-final"><span class="nt">NT$</span>110,000</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-header">
+        <div class="tier-name">直播後定價</div>
+        <div class="tier-tag">超過 24:00 / 未看直播</div>
+      </div>
+      <div class="tier-body">
+        <div class="tier-row">
+          <div class="tier-method">
+            現金 ／ SKOOL 刷卡
+            <span class="tier-method-sub">一次付清</span>
+          </div>
+          <div class="tier-calc">無優惠券</div>
+          <div class="tier-final"><span class="nt">NT$</span>125,000</div>
+        </div>
+        <div class="tier-row">
+          <div class="tier-method">
+            和潤分期
+            <span class="tier-method-sub">3 ～ 36 期 · 以 125,000 為總金額</span>
+          </div>
+          <div class="tier-calc">無優惠券</div>
+          <div class="tier-final"><span class="nt">NT$</span>125,000</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STEP 4 - 付款管道 (NEW) ===== -->
+  <section>
+    <div class="step-header">
+      <div class="step-number">iv</div>
+      <div class="step-title-block">
+        <div class="step-label">第四步 · 立即操作</div>
+        <h2 class="step-title">付款管道</h2>
+      </div>
+    </div>
+
+    <p style="font-size: 16px; color: var(--ink-soft); max-width: 640px; margin-bottom: 8px;">
+      確定方案後，依下列三種管道擇一付款。
+    </p>
+
+    <div class="channel-grid">
+
+      <!-- CARD 1: 現金匯款 -->
+      <div class="channel-card featured">
+        <div class="channel-header">
+          <div class="channel-name-block">
+            <div class="channel-roman">Channel I</div>
+            <div class="channel-name">現金匯款</div>
+          </div>
+          <div class="channel-suit">i.</div>
+        </div>
+        <div class="channel-body">
+          <div class="channel-instruction">
+            請將款項全額匯入下方帳號，匯款完成後截圖傳給 Luna，並告知你選擇的方案。
+          </div>
+
+          <div class="bank-info">
+            <div class="bank-row">
+              <span class="bank-label">Bank</span>
+              <span class="bank-value">824　連線商業銀行</span>
+            </div>
+            <div class="bank-row">
+              <span class="bank-label">Account</span>
+              <span class="bank-value account" id="bankAccount">111015404848</span>
+              <button class="copy-btn" onclick="copyText('111015404848', this)">
+                <span class="copy-btn-icon">⎘</span> 複製
+              </button>
+            </div>
+          </div>
+
+          <div class="channel-note">
+            <strong>匯款後請務必：</strong>① 截圖傳給 Luna　② 告知你選擇的方案
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2: SKOOL 線上全款刷卡 -->
+      <div class="channel-card">
+        <div class="channel-header">
+          <div class="channel-name-block">
+            <div class="channel-roman">Channel II</div>
+            <div class="channel-name">SKOOL 線上刷卡 · 一次付清</div>
+          </div>
+          <div class="channel-suit">ii.</div>
+        </div>
+        <div class="channel-body">
+          <div class="channel-instruction">
+            想直接刷卡付清的學員，請點擊下方連結進入 SKOOL 線上付款頁面，完成全額信用卡付款。
+          </div>
+
+          <div class="channel-action">
+            <a href="https://www.skool.com/lunapet/classroom/19e214ee?md=0e31280d7a784e038043a2b0eec1ecc8"
+               target="_blank" rel="noopener"
+               class="btn btn-primary">
+              前往 SKOOL 全款刷卡 <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3: 和潤分期 -->
+      <div class="channel-card">
+        <div class="channel-header">
+          <div class="channel-name-block">
+            <div class="channel-roman">Channel III</div>
+            <div class="channel-name">和潤分期 · 先繳保證金 1 萬</div>
+          </div>
+          <div class="channel-suit">iii.</div>
+        </div>
+        <div class="channel-body">
+          <div class="channel-instruction">
+            選擇分期方案者，請先繳交 NT$ 10,000 保證金以鎖定名額。保證金可選擇下列兩種方式之一：
+          </div>
+
+          <div class="sub-options">
+            <div class="sub-option">
+              <div class="sub-option-label">Option A</div>
+              <div class="sub-option-name">現金匯款 1 萬</div>
+              <div style="font-size: 12px; color: var(--ink-faint); line-height: 1.6;">
+                匯入上方銀行帳號<br>並通知 Luna
+              </div>
+            </div>
+            <div class="sub-option">
+              <div class="sub-option-label">Option B</div>
+              <div class="sub-option-name">SKOOL 刷卡 1 萬</div>
+              <a href="https://www.skool.com/lunapet/classroom/4f06c390?md=53e4b34d652c4228affd961a7e57b881"
+                 target="_blank" rel="noopener"
+                 class="btn btn-outline" style="font-size: 12px; padding: 8px 14px; margin-top: 4px;">
+                前往刷卡 →
+              </a>
+            </div>
+          </div>
+
+          <div class="channel-note">
+            <strong>繳交保證金後</strong>，請同時提供：① 你的電話號碼　② 測算資料（見下方第六步）。Luna 將開始為你跑和潤審核流程，詳細流程見第五步。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== STEP 5 - 和潤分期完整流程 ===== -->
+  <section>
+    <div class="step-header">
+      <div class="step-number">v</div>
+      <div class="step-title-block">
+        <div class="step-label">第五步 · 分期方案專屬</div>
+        <h2 class="step-title">和潤分期完整流程</h2>
+      </div>
+    </div>
+
+    <p style="font-size: 16px; color: var(--ink-soft); margin-bottom: 8px; max-width: 640px;">
+      若你已選擇分期方案並繳交保證金，下列是完整審核與啟動流程：
+    </p>
+
+    <div class="install-flow">
+
+      <div class="install-step">
+        <div class="install-num">i.</div>
+        <div class="install-content">
+          <div class="install-title">確定走分期方案</div>
+          <div class="install-desc">與 Luna 確認你選擇分期路線。Luna 會向你介紹完整方案內容。</div>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-num">ii.</div>
+        <div class="install-content">
+          <div class="install-title">繳交保證金 NT$ 10,000</div>
+          <div class="install-desc">
+            付款方式：現金匯款 或 SKOOL 刷卡（見上方第四步）。<br>
+            這筆保證金的功能是<strong>鎖定名額</strong>。
+          </div>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-num">iii.</div>
+        <div class="install-content">
+          <div class="install-title">同時提供：電話號碼 ＋ 測算資料</div>
+          <div class="install-desc">
+            Luna 會透過簡訊寄送和潤分期申請表至你提供的電話。<br>
+            測算資料同步交付，以利後續啟動服務。
+          </div>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-num">iv.</div>
+        <div class="install-content">
+          <div class="install-title">選擇你要走的分期方案</div>
+          <div class="install-desc">參考下方試算表，選擇你能舒適負擔的期數（3～36 期）。</div>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-num">v.</div>
+        <div class="install-content">
+          <div class="install-title">和潤審核（3～5 個工作天）</div>
+          <div class="install-desc">由和潤公司進行信用審核，<strong>不含週末與假日</strong>，通常在 3～5 個工作天內告知結果。</div>
+
+          <div class="install-branch">
+            ✅ <strong>審核通過</strong>　Luna 開始為你進行測算服務，正式進入弟子流程。<br>
+            <span style="color: var(--ink-faint); font-size: 13px;">⚠️ 此時起，付款不再退費。</span>
+          </div>
+
+          <div class="install-branch fail">
+            ❌ <strong>審核未過</strong>　保證金 NT$ 10,000 全額退回；尚未進行測算。<br>
+            <span style="color: var(--ink-faint); font-size: 13px;">你也可以選擇改走現金 / SKOOL 一次付清方案繼續上課。</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="install-calc-wrap">
+      <div class="install-calc-title">
+        <div class="lead">◆ 不同期數試算 ◆</div>
+        <div class="main">無卡分期月付參考</div>
+      </div>
+      <div class="install-calc-principal">
+        分期本金　<strong>NT$ 100,000</strong>　（直播限定價 110,000 － 保證金 10,000）
+      </div>
+
+      <table class="install-table">
+        <thead>
+          <tr>
+            <th>分期期數</th>
+            <th>每期月付金</th>
+            <th>分期總額</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>3 期</td><td>$33,934</td><td>$101,800</td></tr>
+          <tr><td>6 期</td><td>$17,167</td><td>$103,000</td></tr>
+          <tr><td>9 期</td><td>$11,612</td><td>$104,500</td></tr>
+          <tr><td>12 期</td><td>$8,792</td><td>$105,500</td></tr>
+          <tr><td>18 期</td><td>$6,028</td><td>$108,500</td></tr>
+          <tr><td>24 期</td><td>$4,667</td><td>$112,000</td></tr>
+          <tr><td>30 期</td><td>$3,834</td><td>$115,000</td></tr>
+          <tr><td>36 期</td><td>$3,250</td><td>$117,000</td></tr>
+        </tbody>
+      </table>
+
+      <div class="install-calc-note">
+        <strong>重要提醒：</strong>無卡分期的利息為固定，<strong>即使提前清償，剩餘的利息仍需照常支付</strong>。<br>
+        請在選擇期數時，務必確認這是你未來幾個月能舒適負擔的金額。<br>
+        <span style="font-size: 12px; color: var(--ink-faint);">※ 此試算適用直播限定方案（本金 100,000）。直播後定價的分期試算可洽 Luna 個別計算。</span>
+      </div>
+    </div>
+
+    <div class="no-loan">
+      <div class="no-loan-title">◆ 重要聲明 ◆</div>
+      <div class="no-loan-text">
+        Luna <strong>不接受個人擔保的私人分期</strong>。<br>
+        分期方案一律透過和潤辦理。若不符和潤審核條件、又不想一次付清，<br>
+        你可以自行向銀行申請貸款，但 Luna 個人不替任何學員擔保或私人收款分期。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STEP 6 - 測算資料填寫 (NEW) ===== -->
+  <section>
+    <div class="step-header">
+      <div class="step-number">vi</div>
+      <div class="step-title-block">
+        <div class="step-label">第六步 · 必填資料</div>
+        <h2 class="step-title">測算資料表單</h2>
+      </div>
+    </div>
+
+    <p style="font-size: 16px; color: var(--ink-soft); max-width: 640px; margin-bottom: 8px;">
+      以下資料是進行測算所必需。請於付款後依下列欄位準備好內容，傳給 Luna。
+    </p>
+
+    <div class="info-form">
+      <div class="info-form-intro">
+        <strong>適用對象：</strong>所有付款方式皆需提供。<br>
+        <strong>提醒：</strong>資料一經交付即進入測算階段（詳見第七步定義），自此不再退費。
+      </div>
+
+      <div class="info-fields">
+        <div class="info-field">
+          <div class="info-field-label">field 01</div>
+          <div class="info-field-name">當事人姓名</div>
+          <div class="info-field-hint">本人</div>
+        </div>
+        <div class="info-field">
+          <div class="info-field-label">field 02</div>
+          <div class="info-field-name">出生年（西元 · 陽曆）</div>
+          <div class="info-field-hint">統一寫西元、陽曆</div>
+        </div>
+        <div class="info-field">
+          <div class="info-field-label">field 03</div>
+          <div class="info-field-name">出生月</div>
+          <div class="info-field-hint">陽曆</div>
+        </div>
+        <div class="info-field">
+          <div class="info-field-label">field 04</div>
+          <div class="info-field-name">出生日</div>
+          <div class="info-field-hint">陽曆</div>
+        </div>
+        <div class="info-field full">
+          <div class="info-field-label">field 05</div>
+          <div class="info-field-name">出生時間</div>
+          <div class="info-field-hint">幾點幾分，註明白天/晚上，或用 24 小時制；不知道可以去戶政事務所調出生證明</div>
+        </div>
+        <div class="info-field">
+          <div class="info-field-label">field 06</div>
+          <div class="info-field-name">出生地址</div>
+          <div class="info-field-hint">填寫至縣市即可，例：台中市西區</div>
+        </div>
+        <div class="info-field">
+          <div class="info-field-label">field 07</div>
+          <div class="info-field-name">現居地址</div>
+          <div class="info-field-hint">填寫至縣市即可</div>
+        </div>
+        <div class="info-field full">
+          <div class="info-field-label">field 08</div>
+          <div class="info-field-name">近三年工作內容描述</div>
+          <div class="info-field-hint">簡述近三年從事的工作內容</div>
+        </div>
+        <div class="info-field">
+          <div class="info-field-label">field 09</div>
+          <div class="info-field-name">MBTI</div>
+          <div class="info-field-hint">如有測過請提供結果</div>
+        </div>
+        <div class="info-field">
+          <div class="info-field-label">field 10</div>
+          <div class="info-field-name">玄學經歷</div>
+          <div class="info-field-hint">是否之前有學習過經驗或相關玄學經歷</div>
+        </div>
+        <div class="info-field full">
+          <div class="info-field-label">field 11</div>
+          <div class="info-field-name">精神／心理病例</div>
+          <div class="info-field-hint">如有相關病史請誠實告知</div>
+        </div>
+      </div>
+
+      <div class="copy-btn-wrap">
+        <button class="copy-btn-large" onclick="copyForm(this)">
+          <span class="copy-btn-icon">⎘</span> 一鍵複製整份表單
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STEP 7 - 保留名額 ===== -->
+  <section>
+    <div class="step-header">
+      <div class="step-number">vii</div>
+      <div class="step-title-block">
+        <div class="step-label">第七步</div>
+        <h2 class="step-title">保留名額機制</h2>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-dot"></div>
+        <div class="flow-content">
+          <div class="flow-title">首筆款項到帳</div>
+          <div class="flow-desc">進入「待保留」狀態，名額暫時鎖定。</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot filled"></div>
+        <div class="flow-content">
+          <div class="flow-title">全額到帳</div>
+          <div class="flow-desc">正式保留名額，弟子身份生效。</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot"></div>
+        <div class="flow-content">
+          <div class="flow-title">轉帳額度不足</div>
+          <div class="flow-desc">剩餘款項須於<strong style="color:var(--vermillion)">隔日中午 12:00 前</strong>補齊。逾期未補 → 名額釋出。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STEP 8 - 測算階段 ===== -->
+  <section>
+    <div class="step-header">
+      <div class="step-number">viii</div>
+      <div class="step-title-block">
+        <div class="step-label">第八步 · 關鍵</div>
+        <h2 class="step-title">測算階段的明確界定</h2>
+      </div>
+    </div>
+
+    <p style="font-size: 16px; color: var(--ink-soft); margin-bottom: 8px;">
+      整個流程裡，最重要的一個分界點是：
+    </p>
+    <p style="font-size: 22px; font-weight: 600; color: var(--vermillion); margin-bottom: 32px; font-family: 'Cormorant Garamond', serif; font-style: italic;">
+      — 學員是否已交付測算資料 —
+    </p>
+
+    <div class="stage-grid">
+      <div class="stage-box allowed">
+        <div class="stage-icon">i</div>
+        <div class="stage-status allowed">◯ 尚未進入</div>
+        <div class="stage-name">未交付資料前</div>
+        <div class="stage-desc">學員尚未提供測算所需資料。<br><strong>可全額退費。</strong></div>
+      </div>
+      <div class="stage-box locked">
+        <div class="stage-icon">ii</div>
+        <div class="stage-status locked">● 已進入</div>
+        <div class="stage-name">已交付資料後</div>
+        <div class="stage-desc">資料一送出，立即生效進入測算階段。<br><strong>不退費，僅可轉讓或延期。</strong></div>
+      </div>
+    </div>
+
+    <div class="callout callout-vernacular">
+      <div class="callout-quote">
+        <p>你只要還沒把資料給我，你想退我就退。</p>
+        <p>但只要你把資料送出來了，那一刻就算進入測算階段，<br>從那一秒開始就不退費了——因為我這邊已經啟動服務了。</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 16px;">
+      <div style="font-size: 14px; line-height: 1.85; color: var(--ink-soft);">
+        <strong style="color: var(--vermillion);">分期方案特別說明：</strong>由於分期流程要求保證金與測算資料一併交付，「和潤審核通過」即等同進入測算階段，自此不再退費。若和潤審核未過，保證金全額退回。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STEP 9 - 測算交付 ===== -->
+  <section>
+    <div class="step-header">
+      <div class="step-number">ix</div>
+      <div class="step-title-block">
+        <div class="step-label">第九步</div>
+        <h2 class="step-title">測算報告交付</h2>
+      </div>
+    </div>
+
+    <p style="font-size: 17px; color: var(--ink-soft); max-width: 640px;">
+      進入測算階段後，<strong style="color:var(--vermillion)">30 天內</strong>交付報告。<br>
+      <span style="font-size: 15px; color: var(--ink-faint);">（平均約兩週內完成。）</span>
+    </p>
+  </section>
+
+  <!-- ===== STEP 10 - 退費政策 ===== -->
+  <section>
+    <div class="step-header">
+      <div class="step-number">x</div>
+      <div class="step-title-block">
+        <div class="step-label">第十步</div>
+        <h2 class="step-title">退費政策總覽</h2>
+      </div>
+    </div>
+
+    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 16px; color: var(--ink);">學員方反悔</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th style="width: 30%;">付款方式</th>
+          <th style="width: 35%;">階段</th>
+          <th>處理方式</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2"><strong>現金 / SKOOL<br>一次付清</strong></td>
+          <td>未交付測算資料</td>
+          <td><span class="badge badge-green">✓ 全額退費</span></td>
+        </tr>
+        <tr>
+          <td>已交付測算資料</td>
+          <td><span class="badge badge-red">✗ 不退費</span>　可轉讓或延期</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>和潤分期<br>保證金 1 萬</strong></td>
+          <td>和潤審核未過</td>
+          <td><span class="badge badge-green">✓ 全額退費</span>　或改走其他方式</td>
+        </tr>
+        <tr>
+          <td>和潤審核通過</td>
+          <td><span class="badge badge-red">✗ 不退費</span>　已啟動測算服務</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== PROMISE ===== -->
+  <div class="promise">
+    <div class="promise-eyebrow">◆ Luna 的承諾 ◆</div>
+    <h2 class="promise-title">
+      Luna 給每一位弟子的<br>
+      <em>交付承諾</em>
+    </h2>
+    <p style="font-size: 18px; line-height: 1.85; opacity: 0.92; max-width: 580px; position: relative;">
+      自測算報告交付日起算，兩個月內<br>
+      若未完成下列產品交付——<strong style="color: var(--vermillion);">Luna 全額退費。</strong>
+    </p>
+
+    <ul class="promise-list">
+      <li>
+        <span class="num">i.</span>
+        <span><strong>核心教材：兩張符</strong>　過功符 ＋ 五雷符</span>
+      </li>
+      <li>
+        <span class="num">ii.</span>
+        <span><strong>完成約課</strong>　全部課程排程完成</span>
+      </li>
+      <li>
+        <span class="num">iii.</span>
+        <span><strong>線上教材交付</strong>　全部數位資料給齊</span>
+      </li>
+    </ul>
+
+    <p class="promise-footer">
+      退費方式：現金原額退回 / SKOOL 取消交易。
+    </p>
+  </div>
+
+  <footer>
+    <div class="footer-mark">— 結 —</div>
+    <p class="footer-text">
+      在你決定加入之前，請確認你已完整理解這份流程。<br>
+      這是一堂收徒制課程。我希望加入的，都是想清楚的人。
+    </p>
+    <div class="footer-version">LUNA · 寵物溝通創業弟子班 · SOP v.11</div>
+  </footer>
+
+</div>
+
+<script>
+  // Generic copy text function
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      const original = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = '<span class="copy-btn-icon">✓</span> 已複製';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = original;
+      }, 2000);
+    }).catch(err => {
+      // Fallback for older browsers
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const original = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.innerHTML = '<span class="copy-btn-icon">✓</span> 已複製';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = original;
+        }, 2000);
+      } catch (e) {
+        alert('複製失敗，請手動複製');
+      }
+      document.body.removeChild(textarea);
+    });
+  }
+
+  // Copy the full info form as plain text
+  function copyForm(btn) {
+    const formText =
+`【弟子班測算資料】
+
+當事人姓名（本人）：
+
+出生年（西元、陽曆）：
+出生月：
+出生日：
+出生時間（幾點幾分，註明白天/晚上，或24小時制）：
+
+出生地址（縣市即可，例：台中市西區）：
+現居地址（縣市即可）：
+
+近三年工作內容描述：
+
+MBTI：
+
+是否之前有學習過經驗或相關玄學經歷：
+
+精神／心理病例：
+`;
+    copyText(formText, btn);
+  }
+</script>
+
+</body>
+</html>
