@@ -176,6 +176,126 @@
     opacity: 0.4;
   }
 
+  /* ===== COUNTDOWN TIMER ===== */
+  .countdown {
+    margin: 48px 0 0;
+    padding: 36px 32px;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--vermillion);
+  }
+
+  .countdown::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(184, 54, 31, 0.06) 20px, rgba(184, 54, 31, 0.06) 40px),
+      radial-gradient(ellipse at top right, rgba(184, 54, 31, 0.2), transparent 60%);
+    pointer-events: none;
+  }
+
+  .countdown-label {
+    position: relative;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--vermillion);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .countdown-title {
+    position: relative;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    letter-spacing: 0.02em;
+  }
+
+  .countdown-title em {
+    color: var(--vermillion);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .countdown-timer {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .countdown-unit {
+    flex: 1;
+    max-width: 140px;
+    background: rgba(244, 237, 224, 0.06);
+    border: 1px solid rgba(244, 237, 224, 0.2);
+    padding: 20px 12px;
+    text-align: center;
+    position: relative;
+  }
+
+  .countdown-unit::after {
+    content: ':';
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--vermillion);
+    font-weight: 300;
+  }
+
+  .countdown-unit:last-child::after { display: none; }
+
+  .countdown-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--paper);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .countdown-unit-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--vermillion);
+    margin-top: 8px;
+  }
+
+  .countdown-deadline {
+    position: relative;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(244, 237, 224, 0.7);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.02em;
+  }
+
+  .countdown.expired {
+    border-color: rgba(244, 237, 224, 0.2);
+    opacity: 0.7;
+  }
+
+  .countdown.expired .countdown-number {
+    color: var(--ink-faint);
+  }
+
   /* ===== URGENCY BANNER ===== */
   .urgency {
     background: var(--vermillion);
@@ -1297,6 +1417,7 @@
   .hero-subtitle { animation: fadeUp 0.8s ease 0.3s both; }
   .hero-meta { animation: fadeUp 0.8s ease 0.4s both; }
   .urgency { animation: fadeUp 0.8s ease 0.5s both; }
+  .countdown { animation: fadeUp 0.8s ease 0.5s both; }
   .seal { animation: fadeUp 1s ease 0.5s both; }
 
   /* ===== RESPONSIVE ===== */
@@ -1344,6 +1465,13 @@
     .info-fields { grid-template-columns: 1fr; }
     .info-field { border-right: none; }
     .btn { padding: 12px 22px; font-size: 14px; }
+    .countdown { padding: 28px 14px; }
+    .countdown-title { font-size: 17px; margin-bottom: 20px; }
+    .countdown-timer { gap: 6px; }
+    .countdown-unit { padding: 12px 4px; }
+    .countdown-number { font-size: 28px; }
+    .countdown-unit::after { font-size: 18px; right: -6px; }
+    .countdown-unit-label { font-size: 8px; letter-spacing: 0.1em; }
   }
 </style>
 </head>
@@ -1356,7 +1484,7 @@
     <div class="hero-mark">
       <span class="hero-mark-text">LUNA · 異人研究院</span>
       <div class="hero-mark-line"></div>
-      <span class="hero-mark-text">v.11 / 2026</span>
+      <span class="hero-mark-text">v.14 / 2026</span>
     </div>
 
     <div class="hero-eyebrow">寵物溝通創業弟子班</div>
@@ -1386,11 +1514,32 @@
       <span class="star">*</span> 此價格已包含「填寫反饋」可獲得的 5,000 元優惠券抵扣，詳見下方第二步。
     </div>
 
-    <div class="urgency">
-      <div class="urgency-icon">⌛</div>
-      <div class="urgency-text">
-        <strong>今日直播限定價</strong>　超過直播當天半夜 24:00 後，將恢復為定價（NT$ 125,000）。<br>
-        如需保留名額，請於時限內完成付款。
+    <div class="countdown" id="countdown">
+      <div class="countdown-label">◆ Live Price Ending In ◆</div>
+      <div class="countdown-title">
+        今日直播限定價倒數　—　<em>僅剩 20 位名額</em>
+      </div>
+      <div class="countdown-timer">
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cdHours">00</div>
+          <div class="countdown-unit-label">Hours</div>
+        </div>
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cdMinutes">00</div>
+          <div class="countdown-unit-label">Minutes</div>
+        </div>
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cdSeconds">00</div>
+          <div class="countdown-unit-label">Seconds</div>
+        </div>
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cdMs">00</div>
+          <div class="countdown-unit-label">ms</div>
+        </div>
+      </div>
+      <div class="countdown-deadline">
+        截止時間：4 月 11 日 00:00（4 月 10 日半夜 24:00）<br>
+        逾時將恢復為定價 NT$ 125,000
       </div>
     </div>
 
@@ -1406,9 +1555,15 @@
         <h2 class="step-title">加 Luna 官方帳號</h2>
       </div>
     </div>
-    <p style="font-size: 17px; color: var(--ink-soft); max-width: 640px;">
+    <p style="font-size: 17px; color: var(--ink-soft); max-width: 640px; margin-bottom: 28px;">
       確認上課意願後，第一步請加 Luna 官方帳號。後續所有付款流程、資料交付、課程安排，都會在這個管道中進行。
     </p>
+
+    <div>
+      <a href="https://lin.ee/ROEq9lw" target="_blank" rel="noopener" class="btn btn-primary">
+        加入 Luna 官方帳號 <span class="btn-arrow">→</span>
+      </a>
+    </div>
   </section>
 
   <!-- ===== STEP 2 - 折價券 ===== -->
@@ -1456,6 +1611,12 @@
       </div>
     </div>
 
+    <div class="copy-btn-wrap" style="border-top: none; padding-top: 8px; margin-top: 8px;">
+      <button class="copy-btn-large" onclick="copyQuestions(this)">
+        <span class="copy-btn-icon">⎘</span> 一鍵複製兩題反饋
+      </button>
+    </div>
+
     <div class="flow" style="margin-top: 32px;">
       <div class="flow-item">
         <div class="flow-dot filled"></div>
@@ -1501,6 +1662,9 @@
       <div class="tier-header">
         <div class="tier-name">★ 今日直播限定價</div>
         <div class="tier-tag">直播當日 24:00 前</div>
+      </div>
+      <div style="padding: 14px 28px; background: rgba(184, 54, 31, 0.08); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--vermillion); font-weight: 700; letter-spacing: 0.05em; text-align: center;">
+        ◆ 此價格僅釋出 20 位名額 · 額滿截止 ◆
       </div>
       <div class="tier-body">
         <div class="tier-row">
@@ -2047,12 +2211,58 @@
       在你決定加入之前，請確認你已完整理解這份流程。<br>
       這是一堂收徒制課程。我希望加入的，都是想清楚的人。
     </p>
-    <div class="footer-version">LUNA · 寵物溝通創業弟子班 · SOP v.11</div>
+    <div class="footer-version">LUNA · 寵物溝通創業弟子班 · SOP v.14</div>
   </footer>
 
 </div>
 
 <script>
+  // ===== COUNTDOWN TIMER =====
+  // Target: April 11, 2026 00:00:00 (Taiwan time, UTC+8)
+  // = April 10, 2026 16:00:00 UTC
+  const COUNTDOWN_TARGET = new Date('2026-04-10T16:00:00Z').getTime();
+
+  const cdBox = document.getElementById('countdown');
+  const cdH = document.getElementById('cdHours');
+  const cdM = document.getElementById('cdMinutes');
+  const cdS = document.getElementById('cdSeconds');
+  const cdMs = document.getElementById('cdMs');
+  let cdExpired = false;
+
+  function updateCountdown() {
+    if (cdExpired) return;
+
+    const now = new Date().getTime();
+    const diff = COUNTDOWN_TARGET - now;
+
+    if (diff <= 0) {
+      cdH.textContent = '00';
+      cdM.textContent = '00';
+      cdS.textContent = '00';
+      cdMs.textContent = '00';
+      cdBox.classList.add('expired');
+      const title = cdBox.querySelector('.countdown-title');
+      if (title) title.innerHTML = '直播限定價已結束　—　<em>現恢復為定價</em>';
+      cdExpired = true;
+      return;
+    }
+
+    const hours = Math.floor(diff / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    const centiseconds = Math.floor((diff % 1000) / 10);
+
+    cdH.textContent = String(hours).padStart(2, '0');
+    cdM.textContent = String(minutes).padStart(2, '0');
+    cdS.textContent = String(seconds).padStart(2, '0');
+    cdMs.textContent = String(centiseconds).padStart(2, '0');
+
+    requestAnimationFrame(updateCountdown);
+  }
+
+  requestAnimationFrame(updateCountdown);
+
+  // ===== COPY FUNCTIONS =====
   // Generic copy text function
   function copyText(text, btn) {
     navigator.clipboard.writeText(text).then(() => {
@@ -2111,6 +2321,21 @@ MBTI：
 精神／心理病例：
 `;
     copyText(formText, btn);
+  }
+
+  // Copy the two feedback questions as plain text
+  function copyQuestions(btn) {
+    const questionsText =
+`【弟子班反饋問題】
+
+Q1. 你為什麼想要跟著 Luna 學習寵物溝通這門課程？為什麼會選擇我這個老師？
+A：
+
+
+Q2. 你為什麼會想要做寵物溝通？具體的原因是什麼？
+A：
+`;
+    copyText(questionsText, btn);
   }
 </script>
 
